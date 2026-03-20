@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multi-Game Betting Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>
+    Betting Strategy Tool
+    <span id="infoIcon" onclick="openInfo()">💡</span>
+  </h1>
+
+  <div class="topPanelRow">
+    <label>Game</label>
+    <select id="gameMode" onchange="switchGame()">
+      <option value="baccarat">Baccarat</option>
+      <option value="blackjack">Blackjack</option>
+      <option value="roulette">Roulette</option>
+    </select>
+
+    <label>Currency</label>
+    <select id="currency">
+      <option>$</option>
+      <option>₱</option>
+      <option>€</option>
+      <option>£</option>
+      <option>¥</option>
+      <option>₩</option>
+      <option>₹</option>
+    </select>
+
+    <label>Unit</label>
+    <input id="unitSize" class="unitbox" type="number" value="1" min="1">
+
+    <span id="strategyWrapper">
+      <label>Strategy</label>
+      <select id="strategy">
+        <option value="mirror">Mirror</option>
+        <option value="nomirror">No Mirror</option>
+        <option value="follow">Follow Winner</option>
+        <option value="predictor">Pattern Predictor</option>
+      </select>
+    </span>
+
+    <button onclick="resetGame()">Reset</button>
+  </div>
+
+  <div class="profitRow">
+    <div id="profitDisplay">Profit: $0</div>
+    <div id="bankrollDisplay">Bankroll: <span id="bankrollAmount">0</span></div>
+  </div>
+
+  <div id="historySection">
+    <h3>Last 6 Results</h3>
+    <div id="historyDisplay"></div>
+    <div class="historyButtons" id="historyButtons"></div>
+  </div>
+
+  <div id="blackjackUI" class="hidden">
+    <h3>Blackjack Actions</h3>
+
+    <div class="betButtons">
+      <button class="win" onclick="bjResolve('win',1)">Win</button>
+      <button class="lose" onclick="bjResolve('lose',1)">Lose</button>
+    </div>
+
+    <div class="betButtons">
+      <button class="doubleBtn" onclick="bjPrepare('double')">Double</button>
+      <button class="splitBtn" onclick="bjPrepare('split')">Split</button>
+    </div>
+
+    <div class="betButtons">
+      <button id="bjWin" class="win hidden" onclick="bjResolve('win', state.bjMultiplier)">Confirm Win</button>
+      <button id="bjPush" class="pushBtn hidden" onclick="bjResolve('push', state.bjMultiplier)">Push</button>
+      <button id="bjLose" class="lose hidden" onclick="bjResolve('lose', state.bjMultiplier)">Confirm Lose</button>
+    </div>
+  </div>
+
+  <h2 id="levelDisplay"></h2>
+  <h2 id="betDisplay"></h2>
+  <h2 id="nextBetDisplay"></h2>
+
+  <div class="betButtons" id="baccaratButtons">
+    <button class="win" onclick="result(true)">Win</button>
+    <button class="lose" onclick="result(false)">Lose</button>
+  </div>
+
+  <h2 id="message"></h2>
+</div>
+
+<!-- ✅ POPUP (ADDED ONLY) -->
+<div id="infoModal" class="infoModal">
+  <div class="infoContent" onclick="event.stopPropagation()">
+    <span class="closeBtn" onclick="closeInfo()">✖</span>
+
+    <h2>Tool Guide</h2>
+
+    <p><b>🧠 What this tool does</b><br>
+    • Guide betting with a structured level system<br>
+    • Supports Baccarat, Roulette, & Blackjack</p>
+
+    <p><b>⚠️ Disclaimer</b><br>
+    • This does NOT guarantee wins<br>
+    • This is only a guide</p>
+
+    <p><b>🃏 Blackjack</b><br>
+    • Double/Split increase risk<br>
+    • Loss → recovery mode (2×)</p>
+
+    <p><b>💰 Bankroll</b><br>
+    • 1 unit = 1% bankroll</p>
+    • Example: 100 bankroll = 1 unit</p>
+
+    <p><b>📈 Profit</b><br>
+    • Stop at +20% of bankroll</p>
+    • Change table after profit</p>
+
+    <p><b>🔄 Table</b><br>
+    • Change if unstable</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
