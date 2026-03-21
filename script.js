@@ -203,16 +203,18 @@ function bjResolve(type, mult){
   }
 
   if(type==="win"){
-    state.bankroll += amt;
-    state.roundProfit += amt;
+  state.bankroll += amt;
+  state.roundProfit += amt;
 
-    // ✅ KEY FIX: PROFIT CHECK
-    if(state.bankroll >= 0 || state.bankroll >= unit()){
-      finishRound("Round Complete","lime");
-      resetBJUI();
-      return;
-    }
+  // ✅ FIX: Ignore recovery win (loss → win returning to 0)
+  const isRecoveryWin = (state.roundProfit === 0 && state.level > 1);
+
+  if((state.bankroll >= unit() || state.bankroll === 0) && !isRecoveryWin){
+    finishRound("Round Complete","lime");
+    resetBJUI();
+    return;
   }
+}
 
   if(type==="lose"){
     state.bankroll -= amt;
