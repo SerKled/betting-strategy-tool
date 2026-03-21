@@ -174,11 +174,10 @@ function result(isWin){
 }
 
 // =========================
-// 🃏 BLACKJACK (FINAL FIX)
+// 🃏 BLACKJACK (UPDATED)
 // =========================
 function bjPrepare(type){
   if(type==="split"){
-    // Remove previous restriction: allow split anytime except after a split
     if(state.bjMultiplier === 2) return alert("Cannot split after a split");
     state.bjMultiplier = 2;
   }
@@ -202,19 +201,39 @@ function bjResolve(type, mult){
     return;
   }
 
-  if(type==="win"){
-  state.bankroll += amt;
-  state.roundProfit += amt;
+  let isBJ = false;
 
-  // ✅ FIX: Ignore recovery win (loss → win returning to 0)
-  const isRecoveryWin = (state.roundProfit === 0 && state.level > 1);
+  // ✅ Blackjack 1.5x payout
+  if(type==="blackjack"){
+    isBJ = true;
 
-  if((state.bankroll >= unit() || state.bankroll === 0) && !isRecoveryWin){
-    finishRound("Round Complete","lime");
-    resetBJUI();
-    return;
+    let profit = amt * 1.5;
+    state.bankroll += profit;
+    state.roundProfit += profit;
+
+    if(state.roundProfit === unit()*0.5 || state.roundProfit === unit()){
+      finishRound("Blackjack Win - Round Complete","lime");
+      resetBJUI();
+      return;
+    }
+
+    type = "win";
   }
-}
+
+  if(type==="win"){
+    if(!isBJ){
+      state.bankroll += amt;
+      state.roundProfit += amt;
+    }
+
+    const isRecoveryWin = (state.roundProfit === 0 && state.level > 1);
+
+    if((state.bankroll >= unit() || state.bankroll === 0) && !isRecoveryWin){
+      finishRound("Round Complete","lime");
+      resetBJUI();
+      return;
+    }
+  }
 
   if(type==="lose"){
     state.bankroll -= amt;
@@ -231,7 +250,6 @@ function bjResolve(type, mult){
     }
   }
 
-  // SAME PROGRESSION LOGIC
   if(safetyLevels.includes(state.level)){
     if(!state.sublevel){
       if(type==="win") state.sublevel = true;
@@ -318,7 +336,7 @@ function renderHistory(){
 }
 
 // =========================
-// DISPLAY (UPDATED)
+// DISPLAY (UNCHANGED)
 // =========================
 function updateDisplay(){
   let bet = getBetAmount();
@@ -358,7 +376,7 @@ function updateDisplay(){
 }
 
 // =========================
-// ROUND / RESET
+// ROUND / RESET (UNCHANGED)
 // =========================
 function finishRound(msg,color){
   state.sessionProfit += state.roundProfit;
@@ -385,7 +403,7 @@ function resetRound(){
 }
 
 // =========================
-// SWITCH / RESET
+// SWITCH / RESET (UNCHANGED)
 // =========================
 function switchGame(){
   gameMode=document.getElementById("gameMode").value;
@@ -438,7 +456,7 @@ switchGame();
 updateDisplay();
 
 // =========================
-// INFO MODAL (SAFE ADD-ON)
+// INFO MODAL (UNCHANGED)
 // =========================
 function openInfo(){
   document.getElementById("infoModal").style.display = "flex";
@@ -448,7 +466,6 @@ function closeInfo(){
   document.getElementById("infoModal").style.display = "none";
 }
 
-// click outside to close
 document.addEventListener("click", function(e){
   let modal = document.getElementById("infoModal");
   if(e.target === modal){
@@ -456,7 +473,6 @@ document.addEventListener("click", function(e){
   }
 });
 
-// ensure hidden on load
 window.addEventListener("load", function(){
   document.getElementById("infoModal").style.display = "none";
 });

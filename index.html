@@ -67,6 +67,8 @@
     <div class="betButtons">
       <button class="win" onclick="bjResolve('win',1)">Win</button>
       <button class="lose" onclick="bjResolve('lose',1)">Lose</button>
+      <!-- ✅ ONLY ADDITION -->
+      <button class="win" onclick="bjResolve('blackjack',1)">BJ</button>
     </div>
 
     <div class="betButtons">
@@ -93,7 +95,7 @@
   <h2 id="message"></h2>
 </div>
 
-<!-- ✅ POPUP (ADDED ONLY) -->
+<!-- POPUP -->
 <div id="infoModal" class="infoModal">
   <div class="infoContent" onclick="event.stopPropagation()">
     <span class="closeBtn" onclick="closeInfo()">✖</span>
